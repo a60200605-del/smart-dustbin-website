@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RFID-Based Smart Dustbin for Apartment Complexes</title>
+  <style>
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f6f8;color:#1f2937;line-height:1.6}
+    header{background:#0f766e;color:#fff;padding:40px 20px}
+    .container{max-width:1100px;margin:auto;padding:20px}
+    h1,h2,h3{color:#0f172a}
+    header h1{color:#fff}
+    nav a{color:#e0f2f1;margin-right:15px;text-decoration:none;font-weight:bold}
+    section{margin-bottom:40px}
+    .card{background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+    ul{padding-left:20px}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px;border-bottom:1px solid #e5e7eb;text-align:left}
+    th{background:#f1f5f9}
+    pre{background:#0b1220;color:#e5e7eb;padding:16px;border-radius:10px;overflow-x:auto}
+    footer{background:#0b1220;color:#cbd5f5;text-align:center;padding:20px}
+    .tag{display:inline-block;background:#ccfbf1;color:#065f46;padding:4px 8px;border-radius:6px;font-size:12px;margin-right:6px}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#objectives">Objectives</a>
+      <a href="#system">System Design</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#software">Software</a>
+      <a href="#algorithm">Reward Algorithm</a>
+      <a href="#applications">Applications</a>
+    </nav>
+    <h1>RFID-Based Smart Dustbin for Apartment Complexes</h1>
+    <p>An IoT-enabled waste segregation system that measures dry and wet waste, tracks user behavior using RFID, and rewards residents for proper waste disposal.</p>
+  </div>
+</header>
+
+<div class="container">
+
+<section id="overview">
+  <h2>1. Project Overview</h2>
+  <div class="card">
+    <p>This project proposes a smart dustbin system designed for apartment complexes. Each resident is identified using an RFID card. The system measures the quantity of dry and wet waste disposed by each user and assigns reward points based on correct segregation and quantity.</p>
+    <span class="tag">IoT</span>
+    <span class="tag">Embedded Systems</span>
+    <span class="tag">Smart Cities</span>
+  </div>
+</section>
+
+<section id="objectives">
+  <h2>2. Project Objectives</h2>
+  <div class="card">
+    <ul>
+      <li>Encourage waste segregation at source</li>
+      <li>Measure dry and wet waste quantitatively</li>
+      <li>Identify users using RFID technology</li>
+      <li>Implement a fair and transparent reward system</li>
+      <li>Provide data for waste management analytics</li>
+    </ul>
+  </div>
+</section>
+
+<section id="system">
+  <h2>3. System Architecture</h2>
+  <div class="card">
+    <ul>
+      <li><strong>User Layer:</strong> Residents with RFID cards</li>
+      <li><strong>Sensing Layer:</strong> Load cell, moisture sensor</li>
+      <li><strong>Control Layer:</strong> Microcontroller (ESP32)</li>
+      <li><strong>Communication Layer:</strong> Wi-Fi / GSM</li>
+      <li><strong>Application Layer:</strong> Cloud database & dashboard</li>
+    </ul>
+  </div>
+</section>
+
+<section id="hardware">
+  <h2>4. Hardware Components</h2>
+  <div class="card">
+    <table>
+      <tr><th>Component</th><th>Purpose</th></tr>
+      <tr><td>ESP32 / Arduino</td><td>Main controller</td></tr>
+      <tr><td>RFID Reader (RC522)</td><td>User identification</td></tr>
+      <tr><td>Load Cell + HX711</td><td>Weight measurement</td></tr>
+      <tr><td>Moisture Sensor</td><td>Wet/Dry detection</td></tr>
+      <tr><td>LCD Display</td><td>User feedback</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="software">
+  <h2>5. Software Design</h2>
+  <div class="card">
+    <ul>
+      <li>Embedded C / Arduino IDE</li>
+      <li>Cloud: Firebase / ThingsBoard</li>
+      <li>Dashboard for points and reports</li>
+      <li>Secure user–RFID mapping</li>
+    </ul>
+  </div>
+</section>
+
+<section id="algorithm">
+  <h2>6. Reward Calculation Algorithm (Pseudo-Code)</h2>
+  <div class="card">
+<pre>
+BEGIN
+
+  Scan RFID_Tag
+  IF RFID_Tag is not valid THEN
+      Display "Unauthorized User"
+      EXIT
+  ENDIF
+
+  Read Moisture_Sensor
+  Read Weight_Sensor
+
+  IF Moisture_Sensor > Moisture_Threshold THEN
+      Waste_Type = "WET"
+      Points_Per_Kg = 3
+  ELSE
+      Waste_Type = "DRY"
+      Points_Per_Kg = 5
+  ENDIF
+
+  Waste_Weight = Weight_Sensor (in Kg)
+
+  IF Waste_Weight <= 0 THEN
+      Display "No Waste Detected"
+      EXIT
+  ENDIF
+
+  Earned_Points = Waste_Weight * Points_Per_Kg
+
+  IF Waste_Type is disposed in wrong bin THEN
+      Earned_Points = 0
+      Display "Wrong Segregation – No Points"
+  ELSE
+      Add Earned_Points to User_Account
+      Display "You Earned", Earned_Points, "Points"
+  ENDIF
+
+  Upload (RFID_Tag, Waste_Type, Waste_Weight, Earned_Points) to Cloud
+
+END
+</pre>
+  </div>
+</section>
+
+<section id="applications">
+  <h2>7. Applications & Benefits</h2>
+  <div class="card">
+    <ul>
+      <li>Apartment complexes and gated communities</li>
+      <li>Accurate waste tracking per household</li>
+      <li>Reduced waste contamination</li>
+      <li>Incentive-driven behavioral change</li>
+      <li>Data-driven waste management planning</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <p>© 2026 Engineering Project | RFID-Based Smart Dustbin System</p>
+</footer>
+
+</body>
+</html>
